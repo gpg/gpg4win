@@ -163,11 +163,11 @@ chk 91844808532e5ce316b3c010929493c0244f3d37593afd6de04f71821d5136d9
 file bzip2/bzip2-1.0.6-g10.tar.gz
 chk  c2a9b3aec1a38d34b66106116a39f64b01d84f475fef75c40ea0bda0ea67ed07
 
-# last changed 2026-05-07
+# last changed 2026-11-30
 # by wk
 # verified: build-tree
-file libgpg-error/libgpg-error-1.61.tar.bz2
-chk  7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93
+file libgpg-error/libgpg-error-1.62.tar.bz2
+chk  d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
 
 # last-changed: 2025-11-25
 # by: wk
