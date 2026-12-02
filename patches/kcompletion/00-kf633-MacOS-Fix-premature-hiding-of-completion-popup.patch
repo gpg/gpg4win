@@ -1,0 +1,30 @@
+#! /bin/sh
+patch -p1 -l -f $* < $0
+exit $?
+
+From e2c121ddf69daae67462da0c109d83893d432beb Mon Sep 17 00:00:00 2001
+From: Thomas Friedrichsmeier <thomas.friedrichsmeier@gnupg.com>
+Date: Wed, 2 Dec 2026 12:13:54 +0100
+Subject: [PATCH] MacOS: Fix premature hiding of completion popup
+
+As on Windows, a focus event with ActiveWindowFocusReason may be
+triggered on clicks in the popup.
+---
+ src/kcompletionbox.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/kcompletionbox.cpp b/src/kcompletionbox.cpp
+index a31082d..7433901 100644
+--- a/src/kcompletionbox.cpp
++++ b/src/kcompletionbox.cpp
+@@ -239,7 +239,7 @@ bool KCompletionBox::eventFilter(QObject *o, QEvent *e)
+                 } else if (type == QEvent::FocusOut) {
+                     QFocusEvent *event = static_cast<QFocusEvent *>(e);
+                     if (event->reason() != Qt::PopupFocusReason
+-#ifdef Q_OS_WIN
++#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+                         && (event->reason() != Qt::ActiveWindowFocusReason || QApplication::activeWindow() != this)
+ #endif
+                     ) {
+--
+2.56.1

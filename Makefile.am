@@ -81,6 +81,7 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/kf5/qtsvg/CVE-2023-32573-qtsvg-5.15.patch \
              patches/kf5/qttools/disable-most-tools.patch \
              patches/kf5/sonnet/0001-W32-Force-ispellchecker-for-sonnet.patch \
+             patches/kcompletion/00-kf633-MacOS-Fix-premature-hiding-of-completion-popup.patch \
              patches/kguiaddons/0001-Provide-help-protocol-fallback-for-non-kde-org.patch \
              patches/kguiaddons/0002-DRAFT-There-is-no-dark-mode-on-old-Windows.patch \
              patches/ki18n/0001-Undef-snprintf-for-windows.patch \
