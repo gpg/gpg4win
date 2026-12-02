@@ -204,9 +204,9 @@ server https://gnupg.org/ftp/gcrypt
 # last changed: 2026-10-20
 # by m.
 # verified: sha256sum by alexk
-name ministart-0.17.1.tar.gz
-file ministart/ministart-0.17.1.tar.gz
-chk  4e88f86a8f9c8ec16e35bf6391be04aead1615aa0ce72557c6e2118c56215601
+name ministart-0.18.0.tar.gz
+file ministart/ministart-0.18.0.tar.gz
+chk  b8e1bc20263d2e1e4e5c015a6e5c02f01310f9e4d066a01242df06598395bfc6
 
 fi # appimage - ministart
 
