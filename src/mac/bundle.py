@@ -335,6 +335,8 @@ def finalizeBundle():
                 "CFBundleName": "<string>Kleopatra</string>"}) # FIXME: This should be set upstream in Kleopatra
     modifyPlist(requiredPath(bundleDir / 'Helpers/Okular.app/Contents/Info.plist'), {
                 "CFBundleIdentifier": "<string>org.gnupg.gnupg4mac.okular</string>"})
+    modifyPlist(requiredPath(bundleDir / 'Helpers/GpgOLweb.app/Contents/Info.plist'), {
+                "CFBundleIdentifier": "<string>org.gnupg.gnupg4mac.gpgol-web</string>"})
 
     # non-gpg binaries used by kleopatra/okular (the gpg ones are found via libkleo -> compiled in paths)
     createStub(bundleDir / 'MacOS/paperkey', bundleDir / 'Helpers/Kleopatra.app/Contents/MacOS/paperkey')
