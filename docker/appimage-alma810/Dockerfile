@@ -98,6 +98,7 @@ RUN dnf install -y \
         vala-devel \
         vulkan-headers \
         wayland-devel \
+        which \
         wget \
         xcb-util-devel \
         xcb-util-image \
