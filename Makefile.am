@@ -42,7 +42,8 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              doc/license-page doc/GPLv3 \
              build-aux/git-log-footer build-aux/git-log-fix \
              build-aux/gpg-authcode-sign.sh \
-             docker/appimage/Dockerfile \
+             docker/appimage-alma810/Dockerfile \
+             docker/appimage-alma908/Dockerfile \
              docker/gpg4win-trixie/Dockerfile \
              docker/gpg4win-trixie/mingw-pthread-run-reverse-order.patch \
              patches/breeze-icons/0001-Add-folder-edit-sign-encrypt-icon.patch \
