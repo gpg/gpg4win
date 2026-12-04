@@ -779,11 +779,11 @@ file kleopatra/kleopatra-202611051416.tar.xz
 chk e168a4737dcdb846d971684a081224a117a4f4ea1ed2c4ff96559c75d0aed2b8
 
 # gpgoljs
-# last changed: 2026-10-26
-# by ingo
-# verified: Tarball created by ingo.
-file gpgoljs/gpgoljs-202610261403.tar.xz
-chk db8584cef4d4382b0445390738544108f31458d64d112072920ce77e621681a4
+# last changed: 2026-12-03
+# by tfry
+# verified: Tarball created by tfry.
+file gpgoljs/gpgoljs-202612031716.tar.xz
+chk 8d39f139f29556ea5f09fe1c83f7955881196f777af7be075c20a088643b2e3e
 
 
 
