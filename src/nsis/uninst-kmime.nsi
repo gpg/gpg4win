@@ -26,7 +26,7 @@ Section "-un.kmime"
   Push "${gpg4win_pkg_kmime}"
   Call un.SourceDelete
 !else
-  Delete "$INSTDIR\bin\libK6Mime.dll"
+  Delete "$INSTDIR\bin\libKF6Mime.dll"
   RmDir "$INSTDIR\bin"
 !endif
 SectionEnd
