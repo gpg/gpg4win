@@ -1,0 +1,32 @@
+#! /bin/sh
+patch -p1 -l -f $* < $0
+exit $?
+
+From de99111f7622b9fbe18c7c428cb4b7a45d6ab2ac Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ingo=20Kl=C3=B6cker?= <dev@ingo-kloecker.de>
+Date: Tue, 8 Dec 2026 09:11:05 +0100
+Subject: [PATCH] Notepad: Ensure that accessible texts are set initially
+
+This line was lost when 81fc457769829b20a68aeaaa40b6f01c88503018
+was backported.
+
+Amends-commit: 981a3709a14dd39d9f759d856767ae08c9048abf
+GnuPG-bug-id: 7751
+---
+ src/view/padwidget.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/view/padwidget.cpp b/src/view/padwidget.cpp
+index 7081f51b7..63dc912b4 100644
+--- a/src/view/padwidget.cpp
++++ b/src/view/padwidget.cpp
+@@ -167,6 +167,7 @@ public:
+         recipientsVLay->addWidget(mSigEncWidget);
+         tabWidget->addTab(recipientsWidget, QIcon::fromTheme(QStringLiteral("contact-new-symbolic")), i18n("Recipients"));
+
++        resetAccessibleNameAndDescription();
+         mEdit->setPlaceholderText(i18n("Enter a message to encrypt or decrypt..."));
+
+         auto fixedFont = QFont(QStringLiteral("Monospace"));
+--
+2.56.0
