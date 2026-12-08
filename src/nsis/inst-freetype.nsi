@@ -25,7 +25,6 @@ Section "freetype" SEC_freetype
 !else
 Section "-freetype" SEC_freetype
 !endif
-  SetOutPath "$INSTDIR"
   SetOutPath "$INSTDIR\bin"
   File ${prefix}/bin/libfreetype.dll
 SectionEnd
