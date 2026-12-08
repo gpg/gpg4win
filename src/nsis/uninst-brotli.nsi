@@ -22,7 +22,7 @@
 
 ; Uninstaller section.
 Section "-un.brotli"
-  Delete "$INSTDIR\bin\libfreetype.dll"
-  File ${prefix}/bin/libbrotlidec.dll
-  File ${prefix}/bin/libbrotlicommon.dll
+  Delete "$INSTDIR\bin\libbrotlidec.dll"
+  Delete "$INSTDIR\bin\libbrotlicommon.dll"
+  RmDir "$INSTDIR\bin"
 SectionEnd

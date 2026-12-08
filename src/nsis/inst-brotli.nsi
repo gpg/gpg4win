@@ -25,7 +25,6 @@ Section "brotli" SEC_brotli
 !else
 Section "-brotli" SEC_brotli
 !endif
-  SetOutPath "$INSTDIR"
   SetOutPath "$INSTDIR\bin"
   File ${prefix}/bin/libbrotlidec.dll
   File ${prefix}/bin/libbrotlicommon.dll
