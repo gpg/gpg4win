@@ -374,60 +374,60 @@ server https://download.qt.io/archive/qt/
 
 
 # qtbase
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qtbase-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz
-chk a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307
+name qtbase-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz
+chk cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53
 
 # qttools
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qttools-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qttools-everywhere-src-6.12.0.tar.xz
-chk 8dab8f3611496486a470ad5f115ceea584f36bc22a2b8b6f6ebdbafbb8160693
+name qttools-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz
+chk 0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640
 
 # qtsvg
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qtsvg-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qtsvg-everywhere-src-6.12.0.tar.xz
-chk e4ab39534ec97987b1b9b60ef7f4d3253d5912a69f8c713a01753174a4029331
+name qtsvg-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz
+chk 6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1
 
 # qttranslations
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qttranslations-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qttranslations-everywhere-src-6.12.0.tar.xz
-chk 85929c0c30d6f273f23bd879bb69803ea17b010ab73cab2f8abf95357f6f6bbb
+name qttranslations-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qttranslations-everywhere-src-6.12.1.tar.xz
+chk 5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a
 
 # qthttpserver
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qthttpserver-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qthttpserver-everywhere-src-6.12.0.tar.xz
-chk ede040264551d0930ea5f6c1a4c18a7a3dea59d635e71cd2e81f02567d7814a4
+name qthttpserver-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qthttpserver-everywhere-src-6.12.1.tar.xz
+chk eb2004bc8a9703f19530bc2f95e1b5ab7bbdd719ece8b8b028a7f304d623c02b
 
 # qtwebsockets
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qtwebsockets-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qtwebsockets-everywhere-src-6.12.0.tar.xz
-chk 21690a365cd5fbfa8dea051473e98968df9f4eca0121fed7481d1215b7455a31
+name qtwebsockets-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz
+chk a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e
 
 # qtwayland
-# last changed: 2026-10-20
+# last changed: 2026-12-09
 # by ingo
 # verified: mirror sha256sum (created by gen-qt.sh)"
-name qtwayland-6.12.0.tar.xz
-file 6.12/6.12.0/submodules/qtwayland-everywhere-src-6.12.0.tar.xz
-chk ae14d9bcf1bb3c300a3ab2e6a53f50284e5c6c966a4ac4cc5aedcb1bc74e4d02
+name qtwayland-6.12.1.tar.xz
+file 6.12/6.12.1/submodules/qtwayland-everywhere-src-6.12.1.tar.xz
+chk 226cafcfd3b8c009f178d157d0772f902f6ee693ee39d219aba50eef0473c143
 
 server https://gitlab.freedesktop.org
 
