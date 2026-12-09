@@ -60,8 +60,7 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/gpgol-2.7.2/0001-Require-C-17.patch \
              patches/harfbuzz/harfbuzz-fix-install.patch \
              patches/jpeg/fix-redefine.patch \
-             patches/kconfig-6.31.0/00-kf632-0001-Ensure-locale-name-with-language-code-and-country-co.patch \
-             patches/kconfig-6.31.0/00-kf6xx-0001-Read-config-defaults-from-Windows-HKLM-registry-befo.patch \
+             patches/kconfig-6.32.0/00-kf6xx-0001-Read-config-defaults-from-Windows-HKLM-registry-befo.patch \
              patches/kconfig/0001-g10-Set-organization-name-of-kreadconfig-for-Windows.patch \
              patches/kf5/breeze-icons/subset-crossbuild.patch \
              patches/kf5/kconfig/0001-Read-defaults-from-Windows-registry.patch \
@@ -89,7 +88,7 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/kiconthemes/0001-Add-helper-for-checking-if-high-contrast-color-schem.patch \
              patches/kiconthemes/0002-Use-symbolic-icons-if-high-contrast-color-scheme-is-.patch \
              patches/kjobwidgets/0001-Remove-knotification.patch \
-             patches/kwidgetsaddons/0002-KMessageWidget-Don-t-draw-background-if-high-contras.patch \
+             patches/kwidgetsaddons/0001-KMessageWidget-Don-t-draw-background-if-high-contras.patch \
              patches/kxmlgui/0001-Store-kxmlgui-rc-file-in-config-location.patch \
              patches/libayatana-appindicator/downpatch_requirements.patch \
              patches/libayatana-ido/downpatch_requirements.patch \

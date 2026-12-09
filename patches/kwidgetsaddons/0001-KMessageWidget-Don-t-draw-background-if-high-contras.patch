@@ -2,32 +2,31 @@
 patch -p1 -l -f $* < $0
 exit $?
 
-From c07e15027a5cbff6af0107ff98ad5995e408ff3f Mon Sep 17 00:00:00 2001
+From 2f6d5acd6906c0b6a53779b189116c2dccccd97d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ingo=20Kl=C3=B6cker?= <dev@ingo-kloecker.de>
 Date: Wed, 11 Jun 2025 11:31:47 +0200
-Subject: [PATCH 2/3] KMessageWidget: Don't draw background if high contrast is
+Subject: [PATCH] KMessageWidget: Don't draw background if high-contrast is
  active
 
 The colored background might have too poor contrast to the text color.
 ---
- src/kmessagewidget.cpp | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ src/kmessagewidget.cpp | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/src/kmessagewidget.cpp b/src/kmessagewidget.cpp
-index 7a098ba9..012efb24 100644
+index dac47b4c..ee41da4b 100644
 --- a/src/kmessagewidget.cpp
 +++ b/src/kmessagewidget.cpp
-@@ -21,6 +21,9 @@
- #include <QStyleOption>
- #include <QTimeLine>
- #include <QToolButton>
-+
+@@ -8,6 +8,8 @@
+ */
+ #include "kmessagewidget.h"
+
 +#include "highcontrasthelper_p.h"
 +
- //---------------------------------------------------------------------
- // KMessageWidgetPrivate
- //---------------------------------------------------------------------
-@@ -371,7 +374,9 @@ void KMessageWidget::paintEvent(QPaintEvent *event)
+ #include <QAction>
+ #include <QApplication>
+ #include <QEvent>
+@@ -385,7 +387,9 @@ void KMessageWidget::paintEvent(QPaintEvent *event)
      const int newBlue = (color.blue() * alpha) + (parentWindowColor.blue() * (1 - alpha));
 
      painter.setRenderHint(QPainter::Antialiasing);
@@ -36,7 +35,7 @@ index 7a098ba9..012efb24 100644
 +        painter.setBrush(QColor(newRed, newGreen, newBlue));
 +    }
      if (d->position == Position::Inline) {
-         painter.setPen(QPen(color, borderSize));
-         painter.drawRoundedRect(innerRect, radius, radius);
+         const qreal inset = borderWidth / 2;
+         // Breeze uses pen strokes that are slightly wider than 1 px because 1 px strokes look slightly skewed.
 --
-2.49.0
+2.56.0

@@ -453,207 +453,207 @@ chk da3fbbe3fa5603f9dc9aabe948a6fc8c3b451edd1958138628e96c83649c1f16
 server https://download.kde.org/stable/frameworks
 
 # extra-cmake-modules
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/extra-cmake-modules-6.31.0.tar.xz
-chk 8f74af329e4c918358bfe54316f8cf4d530c28444595a3e2fb15075f72877f17
+file 6.32/extra-cmake-modules-6.32.0.tar.xz
+chk 305f4e2b82eb073be6ac3e50ace85578b3c0c409be262ccc51d445449e3d9312
 
 # kauth
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kauth-6.31.0.tar.xz
-chk 6fb4e3d1de3364bab82453bd635387e845f227764c4d75ad505348ba3a2e34f8
+file 6.32/kauth-6.32.0.tar.xz
+chk 5bcdb298a2ee84bca93a989247fd6d6e34a1e1029caae17705a85b8ac4dbe837
 
 # kconfig
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kconfig-6.31.0.tar.xz
-chk 5572e3e098f7cf5d06c78cd941924333c0e84646d2a18aa6b4c9a6f7eae8a5c9
+file 6.32/kconfig-6.32.0.tar.xz
+chk 5ec91eeb6b02db8a8c2e31e3ffdd85165bfa815729a45ca11922369098fd3fcf
 
 # ki18n
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/ki18n-6.31.0.tar.xz
-chk 9fa271c7a33b856451de1ed3ff105626c2763fbd3b11d3210b02cb30de43f2ba
+file 6.32/ki18n-6.32.0.tar.xz
+chk b574b381e7510cf3b14d6a16f6ed5670220f10df7f2494c21a579d20ca1d017f
 
 # kwidgetsaddons
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kwidgetsaddons-6.31.0.tar.xz
-chk 94d1a1ba334a383c38b7f4238d93895ddd2b40f3d6511b16937bc951b542b5a5
+file 6.32/kwidgetsaddons-6.32.0.tar.xz
+chk 53b2f5a65df51be4c15ed14c936aad480ab3e3425a4ea6ed95897ee48e173de9
 
 # kcompletion
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcompletion-6.31.0.tar.xz
-chk b9b0023059c09fadfd9aa5d6cf40b3fb0a72d9b45e73b2146c29c20dfab35689
+file 6.32/kcompletion-6.32.0.tar.xz
+chk 1ec8c0f952af1b18b07c30265610c220acadf429ef1a16558d2c64679b93dcc7
 
 # kwindowsystem
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kwindowsystem-6.31.0.tar.xz
-chk 9968f66ba750432480960e321dd7ec32e2ea19a1596496f39147797684842f57
+file 6.32/kwindowsystem-6.32.0.tar.xz
+chk 43a32eb940c740f5acc917ce24c4939ba08b9e08c26091dbb5577ad0ef74f3a0
 
 # kcoreaddons
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcoreaddons-6.31.0.tar.xz
-chk d3a843249177a6e51714a7211c73829cb071dbebe4f30404423bbbc57ca5ee95
+file 6.32/kcoreaddons-6.32.0.tar.xz
+chk f7373a77afae97099de4359fba13987b46618ccb952f94ddc11c9d31277fe651
 
 # kcodecs
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcodecs-6.31.0.tar.xz
-chk 2d889f4afd881ae3bc532753c7a2758f45842d4ca828a171d52c8f396128d081
+file 6.32/kcodecs-6.32.0.tar.xz
+chk 2fc1ab6900df8488fe69811fde58ab37c7c6fdf6c1f1b32a01c20f3b3d9f6d9c
 
 # kconfigwidgets
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kconfigwidgets-6.31.0.tar.xz
-chk a9aa37565702ac1353c36cf16cc968c8aa336d33bcab9d0ff5419dd0b1dc92df
+file 6.32/kconfigwidgets-6.32.0.tar.xz
+chk 9d7f60aec2c8153e944d0916852942abb7a28459146b1383f3c540e49dd3da8d
 
 # kdbusaddons
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kdbusaddons-6.31.0.tar.xz
-chk 7110f9f07b6cef50a238b01b23f2adcb23552ea1e91e2a9c84f96c5d94a69036
+file 6.32/kdbusaddons-6.32.0.tar.xz
+chk 84dd9e0775ccff18eb751f6a86ea909bf9eb4a95596baef097684b6646e33764
 
 # kxmlgui
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kxmlgui-6.31.0.tar.xz
-chk 048c2229a39ec717740a56b4e8b23dc2e68cefa36c4b6ab652104a0dc1a6fbd8
+file 6.32/kxmlgui-6.32.0.tar.xz
+chk 3b9be65d4f30e372bc9b77321da5a31dec9fe997a946a6a8a03b64377856ab38
 
 # kguiaddons
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kguiaddons-6.31.0.tar.xz
-chk d440bbe350282b03c828d5987a6db1f0a4f5d87a528907bf19e1e5bb76d4b219
+file 6.32/kguiaddons-6.32.0.tar.xz
+chk ea1bf879d181e498d1786451234a0e58827f35cfb4c667661412cd551741e81a
 
 # kitemviews
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kitemviews-6.31.0.tar.xz
-chk cf0d9bf175619ed76cda99a20b04d349082a7c0e4bd1b2ce1dcf2631131cabcd
+file 6.32/kitemviews-6.32.0.tar.xz
+chk fcd869d9e7cea6e296ae0240a6fab07f31762afcc3f427381db703f9fddaef28
 
 # kitemmodels
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kitemmodels-6.31.0.tar.xz
-chk bcd5d95bd300c5b8b6400d087bfbf66efec34d3617aef90878e0c90407f6964c
+file 6.32/kitemmodels-6.32.0.tar.xz
+chk 3a280dbdfc0733ffc9607897109b70b57af89c81dfca534ab92efb948eab3179
 
 # kcolorscheme
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcolorscheme-6.31.0.tar.xz
-chk 41a8b12a4d9f4fdada70e4853879a2f43a7bf43e870a18c6038eebd956a1f863
+file 6.32/kcolorscheme-6.32.0.tar.xz
+chk 235c73afa46669c41cbe2e3a14c5a6ae1f8ad8cbb386b3f65261f65449d2b915
 
 # kiconthemes
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kiconthemes-6.31.0.tar.xz
-chk d6558d7dc6ed6de90ef3b5eef905c25fb624147a01d2703329144534a5df58ec
+file 6.32/kiconthemes-6.32.0.tar.xz
+chk 1bd4fe3246af5527c136afc650703e5231b8b2de32ca1eac48fa310adece8db8
 
 # karchive
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/karchive-6.31.0.tar.xz
-chk 95acaf5a459593184104e1c157cef415ec59a33e71674186169e0df33cdacaac
+file 6.32/karchive-6.32.0.tar.xz
+chk 30687d9be0aea05a4ef887212abd91d7c4337cb9f166610f98eac2b01407fb1f
 
 # kcrash
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcrash-6.31.0.tar.xz
-chk 8883c740d5de9aea232060f10c7f3bfdc3f83914b2d91d757ce2c8ed535621a6
+file 6.32/kcrash-6.32.0.tar.xz
+chk fe627df1797fa92a24e53a7f33de07111c7556070028d39f258035a0c3bdb5df
 
 # kio
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kio-6.31.0.tar.xz
-chk cdc8e3787be1f4a5c8f8a45fabab5cf540ef6380c549c6fd984f15f093b5eac0
+file 6.32/kio-6.32.0.tar.xz
+chk d16d302a3db7a140703082f0a9a7c7127a5bff795c497f2ae7f8cbb53b100b59
 
 # kbookmarks
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kbookmarks-6.31.0.tar.xz
-chk 2d2c53c07fbc813e891bbc95a3ff4828c9e8e348e84a0d94fc2b69adf5897f55
+file 6.32/kbookmarks-6.32.0.tar.xz
+chk a796db0d6f91bd8795ef3319f85f75074d76be315119335c339cf37c1552a472
 
 # kservice
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kservice-6.31.0.tar.xz
-chk a3e6964ca12aae984f3600fb439c1a906ffe8fecc2111fbfa3fb00052d566e23
+file 6.32/kservice-6.32.0.tar.xz
+chk 495545ac7120305e3c13d5d1c7760c5607527db5816c6ceedf8c9a623b051e2e
 
 # solid
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/solid-6.31.0.tar.xz
-chk 82950a3d19a8b3ccac11bbcc297e132b975921e25b386f462abe5727a78f1e35
+file 6.32/solid-6.32.0.tar.xz
+chk 9620a6065403c5097fce0518abb7d4f038f4f11327e7ce94094ae9561bce0008
 
 # kjobwidgets
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kjobwidgets-6.31.0.tar.xz
-chk b734186ed41e8cc84c2a5f9ba61b46075dacf076450dcb78d37a5d01dcd8c69e
+file 6.32/kjobwidgets-6.32.0.tar.xz
+chk 98eaee2846181b82b357067db00ac65e3bcf02c11322bb636aa6021a6eb65dd2
 
 # threadweaver
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/threadweaver-6.31.0.tar.xz
-chk 4a65944dcca12672ace6d54a48b3a993d4b46b6095106316c3a95ecae6af9906
+file 6.32/threadweaver-6.32.0.tar.xz
+chk b3ee9e6cdfdb3dec7c7df8e7f66ace6a94e73a531ba4f1d8f7b74360e7201e05
 
 # kparts
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kparts-6.31.0.tar.xz
-chk edc52e34e6c0ec25811f1effe7c8c01be770671be71e7c2f1c58e5ffa09d3600
+file 6.32/kparts-6.32.0.tar.xz
+chk f2e437b038a0b0b3c40f0dfc81eb5689542c2d4e1f6025436a29e17f11caa79d
 
 # ktextwidgets
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/ktextwidgets-6.31.0.tar.xz
-chk b122f86b179f9f9f7818a71dbcc3ce29ddac9605e55bf1d2fb885f3b8fe9c0b2
+file 6.32/ktextwidgets-6.32.0.tar.xz
+chk 7d8bf911d600bd695d2c9a9bdd0ff26e40092195aa18926adf89aef46a330e84
 
 # sonnet
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/sonnet-6.31.0.tar.xz
-chk 8a0db04df7c8d9d386dddc2e5d94f1504b15c63b3dc091a4eeb2519788b5aec6
+file 6.32/sonnet-6.32.0.tar.xz
+chk cae2686b18f41bde6494f353e1dccc5f045e9748b63175a9ff539b3bc93466f1
 
 # kcalendarcore
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcalendarcore-6.31.0.tar.xz
-chk dd09650c406ef60ddb3e3fe55dd4faca819a500175197f88f8f2279ebb4fe16e
+file 6.32/kcalendarcore-6.32.0.tar.xz
+chk 65c7b0111140833a0a54cbbc303890e03d3d91469ace4e272e1b76aa2135dba7
 
 # Disabled because gpgpass is also disabled (wk 2024-11-27)
 ## prison
@@ -664,25 +664,25 @@ chk dd09650c406ef60ddb3e3fe55dd4faca819a500175197f88f8f2279ebb4fe16e
 #chk 30cdb5564ef76c4c2a6fe509234095c1329f30165243b81008312a1182d326bc
 
 # kstatusnotifieritem
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kstatusnotifieritem-6.31.0.tar.xz
-chk 24a23df7564a7e2916a211eb467470480e44c9e2a55f88350fc418ad8f211e83
+file 6.32/kstatusnotifieritem-6.32.0.tar.xz
+chk 46c9ebf7d5319a2bde9123427edb277b871740f4f79f65e79a382dde7e1891d9
 
 # kcontacts
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kcontacts-6.31.0.tar.xz
-chk 987bc7a1cb0d642ed2ef30a639621535ab18e825e45d526e18f1ca1e29a666d4
+file 6.32/kcontacts-6.32.0.tar.xz
+chk 8c67fafff1c9cb84fdc7ca6bb66988e3084bb44ba1b2e5fd0f2ebe40ca8f2198
 
 # kmime
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/kmime-6.31.0.tar.xz
-chk 859a5c233ef0a70af76fe678da3b1d519086de9cd410826342bdf2c02eadcf90
+file 6.32/kmime-6.32.0.tar.xz
+chk 390870842f4b6afeab01a0f76b63e22f0b97f788f8815d847a43d7a4f23e7941
 
 #
 # KDE Gears - Generated by gen-kde-gears.sh
@@ -863,11 +863,11 @@ fi # gnupg22 - Legacy Okular
 server https://download.kde.org/stable/frameworks
 
 # breeze-icons
-# last changed: 2026-10-15
+# last changed: 2026-12-09
 # by ingo
 # verified: PGP Signed by ./kde-release-keys.gpg (created by gen-frameworks.sh)"
-file 6.31/breeze-icons-6.31.0.tar.xz
-chk 82ab1c13f782cb37176e7c13c5fb2c77536a65f24b85d09127f3575f917fb56d
+file 6.32/breeze-icons-6.32.0.tar.xz
+chk 3e14087f180ece104dbf9cb23f2c7140759b9dd7c35d8d9defdfcfdee538628f
 
 
 #
