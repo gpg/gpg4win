@@ -434,7 +434,7 @@ if test "$build_gpg4win" = yes ; then
     GPG4WIN_KDEPKG([qttools], [qtbase native-qttools])
     GPG4WIN_KDEPKG([qttranslations], [qtsvg qttools native-qttools])
     GPG4WIN_KDEPKG([qtsvg], [qtbase])
-    GPG4WIN_KDEPKG([qthttpserver], [qtbase])
+    GPG4WIN_KDEPKG([qthttpserver], [qtbase qtwebsockets])
     GPG4WIN_KDEPKG([qtwebsockets], [qtbase])
     GPG4WIN_KDEPKG([tiff])
     GPG4WIN_KDEPKG([brotli])
