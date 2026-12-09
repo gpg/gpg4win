@@ -276,11 +276,11 @@ file npth/npth-1.8.tar.bz2
 chk  8bd24b4f23a3065d6e5b26e98aba9ce783ea4fd781069c1b35d149694e90ca3e
 
 
-# last changed 2026-11-10
+# last changed 2026-12-09
 # by wk
 # verified: swdb
-file libksba/libksba-1.9.1.tar.bz2
-chk  9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b
+file libksba/libksba-1.9.2.tar.bz2
+chk  c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122
 
 
 # last changed 2024-01-12
@@ -886,13 +886,13 @@ chk  9608d222917e3747336993a24ef9e18bf5aa6b2d35c67a13219f9172b5b84a77
 
 fi
 
-# last changed 2026-09-11
+# last changed 2026-12-09
 # by wk
 # verified: swdb
 if gnupg != gnupg22
 
-file libgcrypt/libgcrypt-1.12.4.tar.bz2
-chk  d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e
+file libgcrypt/libgcrypt-1.12.5.tar.bz2
+chk  e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd
 
 fi
 
@@ -940,26 +940,26 @@ fi # gnupg22
 #
 # This is the GnuPG used for gpg4win 5.x and vsd 4.x
 #
-# last changed 2026-08-31
+# last changed 2026-12-09
 # by builder
 # verified: [taken from buildtree]
 if gnupg = gnupg26
-name gnupg-2.5.24.tar.bz2
-file gnupg/gnupg-2.5.24.tar.bz2
-chk  bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039
+name gnupg-2.5.25.tar.bz2
+file gnupg/gnupg-2.5.25.tar.bz2
+chk  cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091
 
-name gnupg-w32-2.5.24_20260923-bin.exe
-file binary/gnupg-w32-2.5.24_20260923.exe
-chk  ea6f9dee2cccd83287432625b8b399173805add81d27067fcaf019c0c4da1ad8
+name gnupg-w32-2.5.25_20261209-bin.exe
+file binary/gnupg-w32-2.5.25_20261209.exe
+chk  2924fd01ae92803a8bea9a0ee5ea3b04b92bf099666e8f40de326515872cdc04
 
-name gnupg-w32-2.5.24_20260923-src.tar.xz
-file gnupg/gnupg-w32-2.5.24_20260923.tar.xz
-link gnupg-msi-2.5.24_20260923-src.tar.xz
-chk  4d18ae79e3a787ceab011f27c1557f407f6ba45e467d483c01434f0dd5fa115a
+name gnupg-w32-2.5.25_20261209-src.tar.xz
+file gnupg/gnupg-w32-2.5.25_20261209.tar.xz
+link gnupg-msi-2.5.25_20261209-src.tar.xz
+chk  8a72a6bd9597a6bb6445bda158f266ba32bc32dad5345be0de641d9938e511d9
 
-name gnupg-msi-2.5.24_20260923-bin.wixlib
-file binary/gnupg-w32-2.5.24_20260923.wixlib
-chk  4e4600b3d28b6507e2433d59c69ba6c33d4da158f2c8da1e12f948b68a97ebda
+name gnupg-msi-2.5.25_20261209-bin.wixlib
+file binary/gnupg-w32-2.5.25_20261209.wixlib
+chk  60aa626a4a2525f361fc3391a01695e99221c2f1d79297ccba00db5e0f37f1db
 
 fi # gnupg26
 
