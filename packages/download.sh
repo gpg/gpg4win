@@ -367,7 +367,7 @@ fi
 # check for stale packages
 for p in $(ls *.xz *.gz *.bz2 *.wixlib *.exe *.zip 2> /dev/null || true); do
     if ! grep -q $p '.#download.current_packages'; then
-        echo "rm $p" >> '.#download.stale_packages'
+        echo " rm $p" >> '.#download.stale_packages'
     fi
 done
 if [ -f '.#download.stale_packages' ]; then
