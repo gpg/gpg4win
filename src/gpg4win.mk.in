@@ -238,7 +238,7 @@ endif
 
 ifeq ($(IS_VSD3_BUILD),yes)
 AUTHENTICODE_FILES_OPTIONAL = \
-	../../libgcc_s_dw2-1.dll-x \
+	../src/libgcc_s_dw2-1.dll-x \
 	../src/libgcc_s_sjlj-1.dll-x \
 	../src/libgcc_s_seh-1.dll-x
 else
