@@ -127,6 +127,7 @@ AUTHENTICODE_FILES = \
 	plugins/iconengines/qsvgicon.dll \
 	plugins/imageformats/qsvg.dll \
 	plugins/tls/qschannelbackend.dll \
+	../src/md5sum.exe \
 	../src/sha1sum.exe \
 	../src/sha256sum.exe
 
