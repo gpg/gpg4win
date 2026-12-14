@@ -1,0 +1,270 @@
+#! /bin/sh
+patch -p1 -l -f $* < $0
+exit $?
+
+From 277022d93a3323e280e18713b718f88034f108b5 Mon Sep 17 00:00:00 2001
+From: Eskil Abrahamsen Blomfeldt <eskil.abrahamsen-blomfeldt@qt.io>
+Date: Fri, 16 Oct 2026 10:15:45 +0200
+Subject: [PATCH] Guard COLRv1 paint graph traversal against unbounded
+ recursion
+
+A COLRv1 glyph whose paint graph is nested extremely deeply could cause
+unbounded recursion while traversing it, overflowing the stack and
+crashing the application. Add an upper bound on the nesting depth
+(QT_MAX_COLRV1_NESTING_DEPTH, default 100) and abort traversal once it
+is exceeded, in both the FreeType and DirectWrite backends.
+
+Fixes: QTBUG-151629
+Change-Id: Ibdc1046ba9d165bf79c80034655e4c460e0355f3
+Reviewed-by: Eirik Aavitsland <eirik.aavitsland@qt.io>
+(cherry picked from commit 0c59c77a24eb9590de806383363e5e836af15bd7)
+Reviewed-by: Qt Cherry-pick Bot <cherrypick_bot@qt-project.org>
+---
+ src/gui/text/freetype/qfontengine_ft.cpp      |  29 ++++++----
+ src/gui/text/freetype/qfontengine_ft_p.h      |   3 +-
+ src/gui/text/qfontengine_p.h                  |   6 +++
+ .../windows/qwindowsfontenginedirectwrite.cpp |  23 +++++---
+ .../windows/qwindowsfontenginedirectwrite_p.h |   3 +-
+ .../auto/gui/text/qfontengine/CMakeLists.txt  |   4 ++
+ .../gui/text/qfontengine/tst_qfontengine.cpp  |  50 ++++++++++++++++++
+ .../shared/resources/testfont_colrv1_deep.ttf | Bin 0 -> 209644 bytes
+ 8 files changed, 99 insertions(+), 19 deletions(-)
+ create mode 100644 tests/auto/shared/resources/testfont_colrv1_deep.ttf
+
+diff --git a/src/gui/text/freetype/qfontengine_ft.cpp b/src/gui/text/freetype/qfontengine_ft.cpp
+index 9e01a6728bc..8b5cfc473b1 100644
+--- a/src/gui/text/freetype/qfontengine_ft.cpp
++++ b/src/gui/text/freetype/qfontengine_ft.cpp
+@@ -1234,10 +1234,17 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+                                   QColor foregroundColor,
+                                   FT_Color *palette,
+                                   ushort paletteCount,
+-                                  QColrPaintGraphRenderer *paintGraphRenderer) const
++                                  QColrPaintGraphRenderer *paintGraphRenderer,
++                                  int depth) const
+ {
+     FT_Face face = freetype->face;
+
++    if (maxColrv1NestingDepth() > 0 && depth > maxColrv1NestingDepth()) {
++        qCWarning(lcColrv1) << "COLRv1 graph nested deeper than" << maxColrv1NestingDepth()
++                            << "levels; aborting traversal";
++        return false;
++    }
++
+     auto key = std::pair{opaquePaint.p, opaquePaint.insert_root_transform};
+     if (loops->contains(key)) {
+         qCWarning(lcColrv1) << "Cycle detected in COLRv1 graph";
+@@ -1259,7 +1266,7 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+         FT_OpaquePaint layerPaint;
+         layerPaint.p = nullptr;
+         while (FT_Get_Paint_Layers(face, &paint.u.colr_layers.layer_iterator, &layerPaint)) {
+-            if (!traverseColr1(layerPaint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer))
++            if (!traverseColr1(layerPaint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer, depth + 1))
+                 return false;
+         }
+     } else if (paint.format == FT_COLR_PAINTFORMAT_TRANSFORM
+@@ -1331,7 +1338,7 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+         };
+
+         paintGraphRenderer->prependTransform(xform);
+-        if (!traverseColr1(nextPaint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer))
++        if (!traverseColr1(nextPaint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer, depth + 1))
+             return false;
+     } else if (paint.format == FT_COLR_PAINTFORMAT_LINEAR_GRADIENT
+                || paint.format == FT_COLR_PAINTFORMAT_RADIAL_GRADIENT
+@@ -1456,7 +1463,8 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+                                foregroundColor,
+                                palette,
+                                paletteCount,
+-                               paintGraphRenderer)) {
++                               paintGraphRenderer,
++                               depth + 1)) {
+                 return false;
+             }
+             if (!traverseColr1(paint.u.composite.source_paint,
+@@ -1464,7 +1472,8 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+                                foregroundColor,
+                                palette,
+                                paletteCount,
+-                               paintGraphRenderer)) {
++                               paintGraphRenderer,
++                               depth + 1)) {
+                 return false;
+             }
+         } else {
+@@ -1556,7 +1565,8 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+                                foregroundColor,
+                                palette,
+                                paletteCount,
+-                               &compositeRenderer)) {
++                               &compositeRenderer,
++                               depth + 1)) {
+                 return false;
+             }
+
+@@ -1566,7 +1576,8 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+                                foregroundColor,
+                                palette,
+                                paletteCount,
+-                               &compositeRenderer)) {
++                               &compositeRenderer,
++                               depth + 1)) {
+                 return false;
+             }
+             paintGraphRenderer->drawImage(compositeRenderer.endRender());
+@@ -1592,7 +1603,7 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+
+         paintGraphRenderer->appendPath(path);
+
+-        if (!traverseColr1(paint.u.glyph.paint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer))
++        if (!traverseColr1(paint.u.glyph.paint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer, depth + 1))
+             return false;
+     } else if (paint.format == FT_COLR_PAINTFORMAT_COLR_GLYPH) {
+         FT_OpaquePaint otherOpaquePaint;
+@@ -1607,7 +1618,7 @@ bool QFontEngineFT::traverseColr1(FT_OpaquePaint opaquePaint,
+             return false;
+         }
+
+-        if (!traverseColr1(otherOpaquePaint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer))
++        if (!traverseColr1(otherOpaquePaint, loops, foregroundColor, palette, paletteCount, paintGraphRenderer, depth + 1))
+             return false;
+     }
+
+diff --git a/src/gui/text/freetype/qfontengine_ft_p.h b/src/gui/text/freetype/qfontengine_ft_p.h
+index 2faf8e64763..7e2b939e935 100644
+--- a/src/gui/text/freetype/qfontengine_ft_p.h
++++ b/src/gui/text/freetype/qfontengine_ft_p.h
+@@ -339,7 +339,8 @@ private:
+                        QColor foregroundColor,
+                        FT_Color *palette,
+                        ushort paletteCount,
+-                       QColrPaintGraphRenderer *paintGraphRenderer) const;
++                       QColrPaintGraphRenderer *paintGraphRenderer,
++                       int depth = 0) const;
+     mutable glyph_t colrv1_bounds_cache_id = 0;
+     mutable QRect colrv1_bounds_cache;
+ #endif // QFONTENGINE_FT_SUPPORT_COLRV1
+diff --git a/src/gui/text/qfontengine_p.h b/src/gui/text/qfontengine_p.h
+index 4907e5c6168..4ba7b4abd61 100644
+--- a/src/gui/text/qfontengine_p.h
++++ b/src/gui/text/qfontengine_p.h
+@@ -44,6 +44,11 @@ typedef bool (*qt_get_font_table_func_t) (void *user_data, uint tag, uchar *buff
+
+ Q_DECLARE_LOGGING_CATEGORY(lcColrv1)
+
++// Upper bound on the nesting depth of a COLRv1 paint graph.
++#if !defined(QT_MAX_COLRV1_NESTING_DEPTH)
++#  define QT_MAX_COLRV1_NESTING_DEPTH 100
++#endif
++
+ class Q_GUI_EXPORT QFontEngine
+ {
+ public:
+@@ -164,6 +169,7 @@ public:
+     }
+
+     static int maxCachedGlyphSize();
++    static constexpr int maxColrv1NestingDepth() { return QT_MAX_COLRV1_NESTING_DEPTH; }
+
+     virtual QFixed emSquareSize() const;
+
+diff --git a/src/gui/text/windows/qwindowsfontenginedirectwrite.cpp b/src/gui/text/windows/qwindowsfontenginedirectwrite.cpp
+index 5226c4ae951..f842f2fde94 100644
+--- a/src/gui/text/windows/qwindowsfontenginedirectwrite.cpp
++++ b/src/gui/text/windows/qwindowsfontenginedirectwrite.cpp
+@@ -1058,7 +1058,7 @@ QRect QWindowsFontEngineDirectWrite::paintGraphBounds(glyph_t glyph,
+         if (boundingRect.isNull()) {
+             QColrPaintGraphRenderer boundingRectCalculator;
+             boundingRectCalculator.beginCalculateBoundingBox();
+-            if (traverseColr1(paintReader.Get(), face7.Get(), &paintElement, &boundingRectCalculator))
++            if (traverseColr1(paintReader.Get(), face7.Get(), &paintElement, &boundingRectCalculator, 0))
+                 boundingRect = boundingRectCalculator.boundingRect();
+         }
+
+@@ -1085,8 +1085,15 @@ QRect QWindowsFontEngineDirectWrite::paintGraphBounds(glyph_t glyph,
+ bool QWindowsFontEngineDirectWrite::traverseColr1(IDWritePaintReader *paintReader,
+                                                   IDWriteFontFace7 *face7,
+                                                   const DWRITE_PAINT_ELEMENT *paintElement,
+-                                                  QColrPaintGraphRenderer *paintGraphRenderer) const
++                                                  QColrPaintGraphRenderer *paintGraphRenderer,
++                                                  int depth) const
+ {
++    if (maxColrv1NestingDepth() > 0 && depth > maxColrv1NestingDepth()) {
++        qCWarning(lcColrv1) << "COLRv1 graph nested deeper than" << maxColrv1NestingDepth()
++                            << "levels; aborting traversal";
++        return false;
++    }
++
+     paintGraphRenderer->save();
+     auto cleanup = qScopeGuard([&paintGraphRenderer]() {
+         paintGraphRenderer->restore();
+@@ -1098,7 +1105,7 @@ bool QWindowsFontEngineDirectWrite::traverseColr1(IDWritePaintReader *paintReade
+             return false;
+
+         while (childCount-- > 0) {
+-            traverseColr1(paintReader, face7, &childPaintElement, paintGraphRenderer);
++            traverseColr1(paintReader, face7, &childPaintElement, paintGraphRenderer, depth + 1);
+             if (childCount > 0) {
+                 if (FAILED(paintReader->MoveToNextSibling(&childPaintElement, sizeof(DWRITE_PAINT_ELEMENT)))) {
+                     return false;
+@@ -1184,7 +1191,7 @@ bool QWindowsFontEngineDirectWrite::traverseColr1(IDWritePaintReader *paintReade
+                 compositeRenderer.setBoundingRect(paintGraphRenderer->boundingRect());
+                 compositeRenderer.beginRender(fontDef.pixelSize / m_unitsPerEm,
+                                               paintGraphRenderer->currentTransform());
+-                if (!traverseColr1(paintReader, face7, &childElement, &compositeRenderer))
++                if (!traverseColr1(paintReader, face7, &childElement, &compositeRenderer, depth + 1))
+                     return false;
+
+                 // Then draw source which is the first child
+@@ -1203,7 +1210,7 @@ bool QWindowsFontEngineDirectWrite::traverseColr1(IDWritePaintReader *paintReade
+                 }
+
+                 compositeRenderer.setCompositionMode(compositeToCompositionMode(compositeMode));
+-                if (!traverseColr1(paintReader, face7, &childElement, &compositeRenderer))
++                if (!traverseColr1(paintReader, face7, &childElement, &compositeRenderer, depth + 1))
+                     return false;
+
+                 hr = paintReader->MoveToParent();
+@@ -1305,7 +1312,7 @@ bool QWindowsFontEngineDirectWrite::traverseColr1(IDWritePaintReader *paintReade
+         if (FAILED(paintReader->MoveToFirstChild(&childElement, sizeof(DWRITE_PAINT_ELEMENT))))
+             return false;
+
+-        if (!traverseColr1(paintReader, face7, &childElement, paintGraphRenderer))
++        if (!traverseColr1(paintReader, face7, &childElement, paintGraphRenderer, depth + 1))
+             return false;
+
+         if (FAILED(paintReader->MoveToParent()))
+@@ -1390,7 +1397,7 @@ bool QWindowsFontEngineDirectWrite::renderColr1GlyphRun(QImage *image,
+         if (boundingRect.isNull()) {
+             QColrPaintGraphRenderer boundingRectCalculator;
+             boundingRectCalculator.beginCalculateBoundingBox();
+-            if (traverseColr1(paintReader.Get(), face7.Get(), &paintElement, &boundingRectCalculator))
++            if (traverseColr1(paintReader.Get(), face7.Get(), &paintElement, &boundingRectCalculator, 0))
+                 boundingRect = boundingRectCalculator.boundingRect();
+         }
+
+@@ -1409,7 +1416,7 @@ bool QWindowsFontEngineDirectWrite::renderColr1GlyphRun(QImage *image,
+         QColrPaintGraphRenderer graphRenderer;
+         graphRenderer.setBoundingRect(boundingRect);
+         graphRenderer.beginRender(fontDef.pixelSize / m_unitsPerEm, matrixToTransform(matrix));
+-        if (!traverseColr1(paintReader.Get(), face7.Get(), &paintElement, &graphRenderer))
++        if (!traverseColr1(paintReader.Get(), face7.Get(), &paintElement, &graphRenderer, 0))
+             return false;
+
+         *image = graphRenderer.endRender();
+diff --git a/src/gui/text/windows/qwindowsfontenginedirectwrite_p.h b/src/gui/text/windows/qwindowsfontenginedirectwrite_p.h
+index c9f05fecd51..4b5f5209583 100644
+--- a/src/gui/text/windows/qwindowsfontenginedirectwrite_p.h
++++ b/src/gui/text/windows/qwindowsfontenginedirectwrite_p.h
+@@ -122,7 +122,8 @@ private:
+     bool traverseColr1(IDWritePaintReader *paintReader,
+                        IDWriteFontFace7 *face7,
+                        const DWRITE_PAINT_ELEMENT *paintElement,
+-                       QColrPaintGraphRenderer *graphRenderer) const;
++                       QColrPaintGraphRenderer *graphRenderer,
++                       int depth) const;
+     bool renderColr1GlyphRun(QImage *image,
+                              const DWRITE_GLYPH_RUN *glyphRun,
+                              const DWRITE_MATRIX &transform,
+--
+2.56.0
