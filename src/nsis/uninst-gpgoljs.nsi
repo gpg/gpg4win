@@ -47,7 +47,7 @@ Section "-un.gpgoljs"
 
   Delete "$INSTDIR\share\locale\de\LC_MESSAGES\gpgol-js-native.mo"
   Delete "$INSTDIR\share\locale\de\LC_MESSAGES\gpgol-js-web.mo"
-  Delete "$INSTDIR\share\locale\de\LC_MESSAGES\manifest.mo"
+  Delete "$INSTDIR\share\locale\de\LC_MESSAGES\gpgol-js-manifest.mo"
   RMDir "$INSTDIR\share\locale\de\LC_MESSAGES"
   RMDir "$INSTDIR\share\locale\de"
 
