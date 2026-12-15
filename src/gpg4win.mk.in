@@ -330,6 +330,8 @@ endef
 define DEFLATE_macro
 	if [ -L "$$$${pkgsdir}" ]; then \
 	    echo "Not overwriting symlink $$$${pkgsdir}"; \
+        elif [ -f "$$$${pkgsdir}/.git" ]; then \
+	    echo "Not overwriting git worktree $$$${pkgsdir}"; \
 	else \
 	    rm -rf $$$${pkgsdir}; \
             tc=J; tf=""; \
