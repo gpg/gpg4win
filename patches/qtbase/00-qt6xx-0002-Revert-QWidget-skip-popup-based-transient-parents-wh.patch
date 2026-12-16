@@ -1,0 +1,120 @@
+#! /bin/sh
+patch -p1 -f -l $* < $0
+exit $?
+
+This patch reverts a change in Qt 6.12 which is the root cause for the problem
+that the Security approval dialog wasn't shown on top of the overlay window
+anymore (https://dev.gnupg.org/T8601).
+
+From 194171bd4a60483edd67bbda9c71b0717b751095 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ingo=20Kl=C3=B6cker?= <dev@ingo-kloecker.de>
+Date: Wed, 16 Dec 2026 13:23:10 +0100
+Subject: [PATCH] Revert "QWidget: skip popup-based transient parents when
+ creating top-level windows"
+
+This reverts commit fd8f4dbb2083e92d2c4a2df6394514645d5ad8f3.
+---
+ src/widgets/kernel/qwidget.cpp                | 30 +-------------
+ .../widgets/dialogs/qdialog/tst_qdialog.cpp   | 40 -------------------
+ 2 files changed, 1 insertion(+), 69 deletions(-)
+
+diff --git a/src/widgets/kernel/qwidget.cpp b/src/widgets/kernel/qwidget.cpp
+index a2a7b492d28..e09694ea0e8 100644
+--- a/src/widgets/kernel/qwidget.cpp
++++ b/src/widgets/kernel/qwidget.cpp
+@@ -1281,35 +1281,7 @@ void QWidgetPrivate::create()
+     if (QWidget *nativeParent = q->nativeParentWidget()) {
+         if (nativeParent->windowHandle()) {
+             if (flags & Qt::Window) {
+-                // When setting the transient parent for a top-level window, skip
+-                // past any popup-based windows (Popup, Tool, ToolTip, SplashScreen)
+-                // in the native parent chain. These window types are typically short-
+-                // lived and dismissed as a side-effect of showing other top-level
+-                // windows. On some platforms (e.g., Wayland), closing a parent window
+-                // sends close events to all registered transient children; if a stable
+-                // dialog retained a popup-based parent, it could be unexpectedly closed
+-                // when that parent is dismissed.
+-                //
+-                // Popup-based windows that are themselves children of popup-based
+-                // parents intentionally retain the popup parent relationship so they
+-                // stay visually stacked and are dismissed together.
+-                const auto winType = Qt::WindowType((flags & Qt::WindowType_Mask).toInt());
+-                auto isPopupBased = [](Qt::WindowType type) {
+-                    return type == Qt::Popup || type == Qt::Tool || type == Qt::ToolTip
+-                            || type == Qt::SplashScreen;
+-                };
+-
+-                QWindow *transientParent = nativeParent->window()->windowHandle();
+-                if (!isPopupBased(winType)) {
+-                    // Walk up past popup-based ancestors to find a stable parent.
+-                    while (transientParent) {
+-                        const Qt::WindowType tp = transientParent->type();
+-                        if (!isPopupBased(tp))
+-                            break;
+-                        transientParent = transientParent->transientParent();
+-                    }
+-                }
+-                win->setTransientParent(transientParent);
++                win->setTransientParent(nativeParent->window()->windowHandle());
+                 win->setParent(nullptr);
+             } else {
+                 win->setTransientParent(nullptr);
+diff --git a/tests/auto/widgets/dialogs/qdialog/tst_qdialog.cpp b/tests/auto/widgets/dialogs/qdialog/tst_qdialog.cpp
+index ceb1719307e..a9b79dabb40 100644
+--- a/tests/auto/widgets/dialogs/qdialog/tst_qdialog.cpp
++++ b/tests/auto/widgets/dialogs/qdialog/tst_qdialog.cpp
+@@ -71,7 +71,6 @@ private slots:
+     void focusWidgetAfterOpen();
+
+     void closeParentOfVisibleDialog();
+-    void popupBasedTransientParent();
+ };
+
+ // Testing get/set functions
+@@ -824,44 +823,5 @@ void tst_QDialog::closeParentOfVisibleDialog()
+     QTRY_VERIFY(!widget.isVisible());
+ }
+
+-void tst_QDialog::popupBasedTransientParent()
+-{
+-    using namespace Qt::Literals;
+-
+-    for (const auto popupType : {Qt::Popup, Qt::Tool, Qt::ToolTip}) {
+-        // Create a stable top-level widget
+-        QWidget stableParent;
+-        stableParent.setWindowTitle(QTest::currentTestFunction());
+-        stableParent.show();
+-        QVERIFY(QTest::qWaitForWindowExposed(&stableParent));
+-
+-        // Create a popup-based window with a widget inside it
+-        QDialog popupWindow(&stableParent, popupType);
+-        popupWindow.setWindowTitle(u"PopupWindow-%1"_s.arg(popupType));
+-        QWidget *contentWidget = new QWidget(&popupWindow);
+-        popupWindow.setLayout(new QVBoxLayout);
+-        popupWindow.layout()->addWidget(contentWidget);
+-        popupWindow.show();
+-        QVERIFY(QTest::qWaitForWindowExposed(&popupWindow));
+-
+-        // Create a dialog from within the popup-based window's content
+-        QDialog dialog(contentWidget);
+-        dialog.setWindowTitle(u"Dialog-%1"_s.arg(popupType));
+-        dialog.show();
+-        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+-
+-        // The dialog's transient parent should NOT be the popup window.
+-        // It should skip past the popup and point to the stable parent.
+-        QWindow *dialogTransientParent = dialog.windowHandle()->transientParent();
+-        QVERIFY(dialogTransientParent);
+-
+-        // Without the fix, this would be popupWindow.windowHandle()
+-        // With the fix, it should be stableParent.windowHandle()
+-        QCOMPARE(dialogTransientParent, stableParent.windowHandle());
+-        QVERIFY(dialogTransientParent != popupWindow.windowHandle());
+-    }
+-}
+-
+-
+ QTEST_MAIN(tst_QDialog)
+ #include "tst_qdialog.moc"
+--
+2.56.0

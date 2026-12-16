@@ -103,6 +103,7 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/poppler/downgrade-min-fontconfig.patch \
              patches/qtbase-6.12.1/00-qt6121-1-0001-Guard-COLRv1-paint-graph-traversal-against-unbounded.patch \
              patches/qtbase/00-qt6xx-0001-Fix-a11y-window-activation-events.patch \
+             patches/qtbase/00-qt6xx-0002-Revert-QWidget-skip-popup-based-transient-parents-wh.patch \
              patches/qtbase/0001-Don-t-report-tabname-as-name-of-tabbar.patch \
              patches/qtbase/0001-Gpg4win-qstandardpaths-patch.patch \
              patches/qtbase/0001-MacOS-fix-header-installation.patch \
