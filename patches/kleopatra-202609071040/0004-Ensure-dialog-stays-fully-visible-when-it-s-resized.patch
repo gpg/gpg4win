@@ -1,0 +1,53 @@
+#! /bin/sh
+patch -p1 -l -f $* < $0
+exit $?
+
+From c9abac007b3897eaf0c77ae73da85108e4355d6a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ingo=20Kl=C3=B6cker?= <dev@ingo-kloecker.de>
+Date: Mon, 21 Dec 2026 16:38:35 +0100
+Subject: [PATCH 4/4] Ensure dialog stays fully visible when it's resized
+
+This fixes the problem that at least on Windows the lower part of the
+dialog could vanish behind the taskbar or outside of the screen when
+the dialog is expanded on opening the advanced options.
+
+GnuPG-bug-id: 8613
+(cherry picked from commit e482cc1384cf68052a825aa0e4b1b64596f24e7a)
+---
+ src/dialogs/createcsrdialog.cpp | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/dialogs/createcsrdialog.cpp b/src/dialogs/createcsrdialog.cpp
+index f9516d00f..8d128a8f7 100644
+--- a/src/dialogs/createcsrdialog.cpp
++++ b/src/dialogs/createcsrdialog.cpp
+@@ -24,6 +24,7 @@
+ #include <Libkleo/Compliance>
+ #include <Libkleo/DnAttributes>
+ #include <Libkleo/GnuPG>
++#include <Libkleo/GuiHelpers>
+ #include <Libkleo/KeyUsage>
+ #include <Libkleo/OidMap>
+
+@@ -543,7 +544,9 @@ public:
+         connect(ui.expander, &AnimatedExpander::startExpanding, q, [this]() {
+             const auto sh = q->sizeHint();
+             const auto margins = q->layout()->contentsMargins();
+-            q->resize(std::max(sh.width(), ui.expander->contentWidth() + margins.left() + margins.right()), sh.height() + ui.expander->contentHeight());
++            Kleo::resizeAndKeepVisible(
++                q,
++                QSize{std::max(sh.width(), ui.expander->contentWidth() + margins.left() + margins.right()), sh.height() + ui.expander->contentHeight()});
+         });
+
+         connect(ui.buttonBox, &QDialogButtonBox::accepted, q, [this]() {
+@@ -655,7 +658,7 @@ CreateCSRDialog::CreateCSRDialog(QWidget *parent, Qt::WindowFlags f)
+
+     const auto sh = sizeHint();
+     const auto margins = layout()->contentsMargins();
+-    resize(std::max(sh.width(), d->ui.expander->contentWidth() + margins.left() + margins.right()), sh.height());
++    Kleo::resizeAndKeepVisible(this, QSize{std::max(sh.width(), d->ui.expander->contentWidth() + margins.left() + margins.right()), sh.height()});
+ }
+
+ CreateCSRDialog::~CreateCSRDialog() = default;
+--
+2.56.0

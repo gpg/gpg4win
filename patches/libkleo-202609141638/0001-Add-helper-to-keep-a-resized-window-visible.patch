@@ -1,0 +1,335 @@
+#! /bin/sh
+patch -p1 -l -f $* < $0
+exit $?
+
+From 59addcb3bdf95ac77b22ac4eda4a77b43c5bfe70 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ingo=20Kl=C3=B6cker?= <dev@ingo-kloecker.de>
+Date: Mon, 21 Dec 2026 15:45:17 +0100
+Subject: [PATCH] Add helper to keep a resized window visible
+
+On KDE Plasma (at least with XCB) kwin (?) takes care of restricting the
+geometry of a window to the available geometry of the virtual desktop.
+Windows doesn't take care of this so that we have to ensure that a
+resized window stays fully visible.
+
+GnuPG-bug-id: 8613
+(cherry picked from commit 8ccb5c3e92745985db1236549fe0f171777cce5b)
+---
+ src/CMakeLists.txt             |   3 +
+ src/utils/guihelpers.cpp       | 112 +++++++++++++++++++++++++++++++++
+ src/utils/guihelpers.h         |  35 +++++++++++
+ tests/CMakeLists.txt           |   1 +
+ tests/test_expandingdialog.cpp | 108 +++++++++++++++++++++++++++++++
+ 5 files changed, 259 insertions(+)
+ create mode 100644 src/utils/guihelpers.cpp
+ create mode 100644 src/utils/guihelpers.h
+ create mode 100644 tests/test_expandingdialog.cpp
+
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 0e08aea8..856a6f7d 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -105,6 +105,8 @@ target_sources(KPim${KF_MAJOR_VERSION}Libkleo PRIVATE
+     utils/gnupg-registry.h
+     utils/gnupg.cpp
+     utils/gnupg.h
++    utils/guihelpers.cpp
++    utils/guihelpers.h
+     utils/hex.cpp
+     utils/hex.h
+     utils/keyhelpers.cpp
+@@ -308,6 +310,7 @@ ecm_generate_headers(libkleo_CamelCase_utils_HEADERS
+     FileSystemWatcher
+     Formatting
+     GnuPG
++    GuiHelpers
+     Hex
+     KeyHelpers
+     KeyUsage
+diff --git a/src/utils/guihelpers.cpp b/src/utils/guihelpers.cpp
+new file mode 100644
+index 00000000..e2a6e8c4
+--- /dev/null
++++ b/src/utils/guihelpers.cpp
+@@ -0,0 +1,112 @@
++/*
++    This file is part of libkleopatra
++    SPDX-FileCopyrightText: 2026 g10 Code GmbH
++    SPDX-FileContributor: Ingo Klöcker <dev@ingo-kloecker.de>
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "guihelpers.h"
++
++#include <QGuiApplication>
++#include <QScreen>
++#include <QWidget>
++#include <QWindow>
++
++#include <libkleo_debug.h>
++
++static std::vector<QRect> virtualDesktopScreenRects(const QWidget *widget)
++{
++    std::vector<QRect> rects;
++    const auto virtualSiblings = widget->screen()->virtualSiblings();
++    rects.reserve(virtualSiblings.size());
++    std::ranges::transform(virtualSiblings, std::back_inserter(rects), [](const auto &screen) {
++        return screen->availableGeometry();
++    });
++    return rects;
++}
++
++using AreaType = unsigned long long;
++
++static inline AreaType area(const QRect &rect)
++{
++    return AreaType(rect.width()) * AreaType(rect.height());
++}
++
++static bool rectIsCoveredByRects(const QRect &rect, const std::vector<QRect> &coverRects)
++{
++    // we assume that the cover rects are pairwise disjoint; this allows us to compare the
++    // area of the rect with the sum of the area of the intersections of the rect with the cover rects.
++    const AreaType coveredArea = std::accumulate(coverRects.begin(), coverRects.end(), AreaType(0), [rect](AreaType subtotal, const QRect &coverRect) {
++        return subtotal + area(rect.intersected(coverRect));
++    });
++    qCDebug(LIBKLEO_LOG) << __func__ << "coveredArea == area(rect)?" << coveredArea << "==" << area(rect) << "?";
++    return coveredArea == area(rect);
++}
++
++static inline bool isPlatformWayland()
++{
++    // copied from KWindowSystem so that we don't have to depend on it just for this simple check
++    return QGuiApplication::platformName().startsWith(QLatin1String("wayland"), Qt::CaseInsensitive);
++}
++
++void Kleo::resizeAndKeepVisible(QWidget *widget, const QSize &newSize)
++{
++    if (!widget) {
++        return;
++    }
++    if (!widget->isWindow()) {
++        qCDebug(LIBKLEO_LOG) << __func__ << widget << "isn't a window. Ignoring.";
++        return;
++    }
++    if (isPlatformWayland()) {
++        // On Wayland we don't bother about keeping the resized window visible because Wayland doesn't allow moving windows;
++        // we just call resize and hope that Wayland takes care of the rest (like kwin-xcb does/did)
++        widget->resize(newSize);
++        return;
++    }
++    const QWindow *const windowHandle = widget->windowHandle();
++    if (!windowHandle) {
++        qCWarning(LIBKLEO_LOG) << __func__ << widget << "doesn't have a window handle.";
++        return;
++    }
++
++    const QMargins frameMargins = windowHandle->frameMargins();
++    const QRect oldFrameGeometry = widget->geometry() + frameMargins;
++    QRect newFrameGeometry = QRect{widget->geometry().topLeft(), newSize} + frameMargins;
++
++    const auto screenRects = virtualDesktopScreenRects(widget);
++    if (const bool resizedFullyVisibleOnVirtualDesktop = rectIsCoveredByRects(newFrameGeometry, screenRects); //
++        resizedFullyVisibleOnVirtualDesktop) {
++        // nothing to do
++    } else if (const bool currentlyFullyVisibleOnVirtualDesktop = rectIsCoveredByRects(oldFrameGeometry, screenRects); //
++               !currentlyFullyVisibleOnVirtualDesktop) {
++        // if the window is already partially outside of the visible area of the screens of the virtual desktop
++        // then don't bother about keeping the resized window visible
++    } else if (const QScreen *currentScreen = windowHandle->screen() ? windowHandle->screen()->virtualSiblingAt(oldFrameGeometry.topLeft()) : nullptr; //
++               currentScreen && currentScreen->availableGeometry().contains(oldFrameGeometry)) {
++        // currently the window is fully visible on one screen -> keep it visible on this screen
++        const QRect availableGeometry = currentScreen->availableGeometry();
++        if (newFrameGeometry.width() > availableGeometry.width()) {
++            // clamp the new geometry to the available screen area
++            newFrameGeometry.setLeft(availableGeometry.left());
++            newFrameGeometry.setRight(availableGeometry.right());
++        } else if (newFrameGeometry.right() > availableGeometry.right()) {
++            // move the resized window inside the available screen area
++            newFrameGeometry.translate(-(newFrameGeometry.right() - availableGeometry.right()), 0);
++        }
++        if (newFrameGeometry.height() > availableGeometry.height()) {
++            // clamp the new geometry to the available screen area
++            newFrameGeometry.setTop(availableGeometry.top());
++            newFrameGeometry.setBottom(availableGeometry.bottom());
++        } else if (newFrameGeometry.bottom() > availableGeometry.bottom()) {
++            // move the resized window inside the available screen area
++            newFrameGeometry.translate(0, -(newFrameGeometry.bottom() - availableGeometry.bottom()));
++        }
++    } else {
++        // window is fully visible but extends to multiple screens; we ignore this case because it quickly becomes more complicated than it's worth
++    }
++    if (newFrameGeometry != oldFrameGeometry) {
++        widget->setGeometry(newFrameGeometry - frameMargins);
++    }
++}
+diff --git a/src/utils/guihelpers.h b/src/utils/guihelpers.h
+new file mode 100644
+index 00000000..dbe7e41f
+--- /dev/null
++++ b/src/utils/guihelpers.h
+@@ -0,0 +1,35 @@
++/*
++    This file is part of libkleopatra
++    SPDX-FileCopyrightText: 2026 g10 Code GmbH
++    SPDX-FileContributor: Ingo Klöcker <dev@ingo-kloecker.de>
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include "kleo_export.h"
++
++class QSize;
++class QWidget;
++
++namespace Kleo
++{
++
++/**
++ * Resizes the window making sure it stays fully visible.
++ *
++ * The window \a window is resized to \a newSize limited to the available size
++ * of the virtual desktop. If necessary the window is moved to keep it inside of
++ * the virtual desktop. The size of the window frame is taken into account.
++ *
++ * If the widget \a window isn't a window then the widget isn't resized.
++ *
++ * Known limitations: If the screens belonging to the virtual desktop have different
++ * sizes then the window might not stay fully visible.
++ *
++ * \sa QWidget::isWindow, QScreen::availableVirtualGeometry, QWindow::frameMargins
++ */
++KLEO_EXPORT void resizeAndKeepVisible(QWidget *window, const QSize &newSize);
++
++}
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 3e89c7b6..da94cddd 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -15,6 +15,7 @@ endmacro()
+
+ add_kleo_test(test_jobs.cpp)
+ add_kleo_test(test_cryptoconfig.cpp)
++add_kleo_test(test_expandingdialog.cpp)
+ add_kleo_test(test_keyselectiondialog.cpp)
+ add_kleo_test(test_keygen.cpp)
+ add_kleo_test(test_keylister.cpp)
+diff --git a/tests/test_expandingdialog.cpp b/tests/test_expandingdialog.cpp
+new file mode 100644
+index 00000000..f76a969a
+--- /dev/null
++++ b/tests/test_expandingdialog.cpp
+@@ -0,0 +1,108 @@
++/*
++    This file is part of libkleopatra's test suite.
++    SPDX-FileCopyrightText: 2026 g10 Code GmbH
++    SPDX-FileContributor: Ingo Klöcker <dev@ingo-kloecker.de>
++
++    SPDX-License-Identifier: GPL-2.0-only
++*/
++
++#include <utils/guihelpers.h>
++
++#include <QApplication>
++#include <QCheckBox>
++#include <QDialog>
++#include <QEvent>
++#include <QLabel>
++#include <QLoggingCategory>
++#include <QMainWindow>
++#include <QMoveEvent>
++#include <QPushButton>
++#include <QResizeEvent>
++#include <QVBoxLayout>
++
++class ExpandingDialog : public QDialog
++{
++    Q_OBJECT
++public:
++    ExpandingDialog(QWidget *parent = nullptr);
++
++private:
++    bool event(QEvent *e) override;
++
++private:
++    QCheckBox *mRestrictToScreenCheckBox = nullptr;
++    bool mButtonClicked = false;
++};
++
++Q_LOGGING_CATEGORY(lcExpandingDialog, "org.kde.expandingdialog");
++
++ExpandingDialog::ExpandingDialog(QWidget *parent)
++    : QDialog{parent}
++{
++    auto layout = new QVBoxLayout{this};
++
++    layout->addWidget(new QLabel{QStringLiteral("Top"), this});
++
++    mRestrictToScreenCheckBox = new QCheckBox{QStringLiteral("Restrict to screen"), this};
++    mRestrictToScreenCheckBox->setChecked(true);
++    layout->addWidget(mRestrictToScreenCheckBox);
++
++    layout->addStretch(1);
++    {
++        auto button = new QPushButton{QStringLiteral("Increase height by 100 pixels"), this};
++        layout->addWidget(button);
++        connect(button, &QPushButton::clicked, this, [this]() {
++            mButtonClicked = true;
++            if (mRestrictToScreenCheckBox->isChecked()) {
++                Kleo::resizeAndKeepVisible(this, size() + QSize{0, 100});
++            } else {
++                resize(size() + QSize{0, 100});
++            }
++        });
++    }
++    {
++        auto button = new QPushButton{QStringLiteral("Increase width by 100 pixels"), this};
++        layout->addWidget(button);
++        connect(button, &QPushButton::clicked, this, [this]() {
++            mButtonClicked = true;
++            if (mRestrictToScreenCheckBox->isChecked()) {
++                Kleo::resizeAndKeepVisible(this, size() + QSize{100, 0});
++            } else {
++                resize(size() + QSize{100, 0});
++            }
++        });
++    }
++    layout->addStretch(1);
++    layout->addWidget(new QLabel{QStringLiteral("Bottom"), this});
++}
++
++bool ExpandingDialog::event(QEvent *e)
++{
++    if (e->type() == QEvent::Move) {
++        auto moveEvent = static_cast<QMoveEvent *>(e);
++        qCWarning(lcExpandingDialog) << this << "received" << moveEvent;
++        // enable the following to find out where the move event comes from
++        // if (mButtonClicked) {
++        //     qCWarning(lcExpandingDialog) << this << "crashing now...";
++        //     delete (char *)0xdead;
++        // }
++    } else if (e->type() == QEvent::Resize) {
++        auto resizeEvent = static_cast<QResizeEvent *>(e);
++        qCWarning(lcExpandingDialog) << this << "received" << resizeEvent;
++    }
++
++    return QDialog::event(e);
++}
++
++int main(int argc, char **argv)
++{
++    QApplication app(argc, argv);
++
++    auto dialog = new ExpandingDialog;
++
++    dialog->show();
++
++    return app.exec();
++}
++
++#include "test_expandingdialog.moc"
+--
+2.56.0

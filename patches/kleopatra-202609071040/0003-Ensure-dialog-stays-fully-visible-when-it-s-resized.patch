@@ -1,0 +1,53 @@
+#! /bin/sh
+patch -p1 -l -f $* < $0
+exit $?
+
+From d3fd8c964cdb6ace4c07949e07b64a00d8e9b3ac Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ingo=20Kl=C3=B6cker?= <dev@ingo-kloecker.de>
+Date: Tue, 22 Dec 2026 12:10:51 +0100
+Subject: [PATCH 3/4] Ensure dialog stays fully visible when it's resized
+
+This fixes the problem that at least on Windows the lower part of the
+dialog could vanish behind the taskbar or outside of the screen when
+the dialog is expanded on opening the advanced options.
+
+GnuPG-bug-id: 8613
+(manually cherry picked libkleo 1525ac16a43ee76c621b58f88c39a9282af3c5e4)
+---
+ src/dialogs/newopenpgpcertificatedetailsdialog.cpp | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/dialogs/newopenpgpcertificatedetailsdialog.cpp b/src/dialogs/newopenpgpcertificatedetailsdialog.cpp
+index e5aad9788..8880fa85d 100644
+--- a/src/dialogs/newopenpgpcertificatedetailsdialog.cpp
++++ b/src/dialogs/newopenpgpcertificatedetailsdialog.cpp
+@@ -26,6 +26,7 @@
+ #include <Libkleo/Compliance>
+ #include <Libkleo/Formatting>
+ #include <Libkleo/GnuPG>
++#include <Libkleo/GuiHelpers>
+ #include <Libkleo/KeyUsage>
+
+ #include <KConfigGroup>
+@@ -264,7 +265,9 @@ public:
+         connect(ui.expander, &AnimatedExpander::startExpanding, q, [this]() {
+             const auto sh = q->sizeHint();
+             const auto margins = q->layout()->contentsMargins();
+-            q->resize(std::max(sh.width(), ui.expander->contentWidth() + margins.left() + margins.right()), sh.height() + ui.expander->contentHeight());
++            Kleo::resizeAndKeepVisible(
++                q,
++                QSize{std::max(sh.width(), ui.expander->contentWidth() + margins.left() + margins.right()), sh.height() + ui.expander->contentHeight()});
+         });
+     }
+
+@@ -392,7 +395,7 @@ NewOpenPGPCertificateDetailsDialog::NewOpenPGPCertificateDetailsDialog(QWidget *
+ {
+     const auto sh = sizeHint();
+     const auto margins = layout()->contentsMargins();
+-    resize(std::max(sh.width(), d->ui.expander->contentWidth() + margins.left() + margins.right()), sh.height());
++    Kleo::resizeAndKeepVisible(this, QSize{std::max(sh.width(), d->ui.expander->contentWidth() + margins.left() + margins.right()), sh.height()});
+ }
+
+ NewOpenPGPCertificateDetailsDialog::~NewOpenPGPCertificateDetailsDialog() = default;
+--
+2.56.0

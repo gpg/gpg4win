@@ -68,6 +68,8 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/kio/FileManagerWindowJob.patch \
              patches/kleopatra-202609071040/0001-Notepad-Ensure-that-accessible-texts-are-set-initial.patch \
              patches/kleopatra-202609071040/0002-Fix-saving-hidden-decrypted-files.patch \
+             patches/kleopatra-202609071040/0003-Ensure-dialog-stays-fully-visible-when-it-s-resized.patch \
+             patches/kleopatra-202609071040/0004-Ensure-dialog-stays-fully-visible-when-it-s-resized.patch \
              patches/kleopatra/set-windows-registry.patch \
              patches/kparts/0001-Apply-implicit-android-DBUS-fix-for-Win.patch \
              patches/kparts/disable-jobuidelegate.patch \
@@ -79,6 +81,7 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/kxmlgui/0002-stretch-aboutpage.patch \
              patches/kxmlgui/0004-Cruedly-disable-KSendbugmail.patch \
              patches/libical/workaround-weird-mingw-10.0.0-issue.patch \
+             patches/libkleo-202609141638/0001-Add-helper-to-keep-a-resized-window-visible.patch \
              patches/okular/0001-Add-GnuPG-specific-manifest-to-okular.patch \
              patches/okular/0001-Add-support-to-customize-about-data.patch \
              patches/okular/0002-formfields-and-pdfsignatureutils-with-poppler-26-06.patch \
