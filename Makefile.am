@@ -67,6 +67,7 @@ EXTRA_DIST = build.sh autogen.rc autogen.sh VERSION README.GIT ONEWS \
              patches/kio/0001-WIP-Remove-dependency-to-dbus.patch \
              patches/kio/FileManagerWindowJob.patch \
              patches/kleopatra-202609071040/0001-Notepad-Ensure-that-accessible-texts-are-set-initial.patch \
+             patches/kleopatra-202609071040/0002-Fix-saving-hidden-decrypted-files.patch \
              patches/kleopatra/set-windows-registry.patch \
              patches/kparts/0001-Apply-implicit-android-DBUS-fix-for-Win.patch \
              patches/kparts/disable-jobuidelegate.patch \
