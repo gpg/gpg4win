@@ -163,11 +163,11 @@ file npth/npth-1.8.tar.bz2
 chk  8bd24b4f23a3065d6e5b26e98aba9ce783ea4fd781069c1b35d149694e90ca3e
 
 
-# last changed 2026-11-19
+# last changed 2026-12-28
 # by wk
 # verified: swdb
-file libksba/libksba-1.9.1.tar.bz2
-chk  9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b
+file libksba/libksba-1.9.2.tar.bz2
+chk  56738cd7b2cf8f614dd3e6da5d54108b94c554d902054426ed479b92986c7217
 
 
 # last changed 2024-01-12
