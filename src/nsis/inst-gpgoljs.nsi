@@ -55,7 +55,7 @@ ${MementoSection} "GpgOL/Web" SEC_gpgoljs
 ${MementoSectionEnd}
 
 LangString DESC_SEC_gpgoljs ${LANG_ENGLISH} \
-   "An add-in for the new, web based, Oulook."
+   "An add-in for the new, web based, Outlook."
 
 LangString DESC_Menu_gpgoljs ${LANG_ENGLISH} \
    "Run the GpgOL/Web client"
